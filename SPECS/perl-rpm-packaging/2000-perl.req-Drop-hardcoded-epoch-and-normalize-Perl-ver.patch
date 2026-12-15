@@ -1,0 +1,44 @@
+From 753ff148051cf472a6db8a11c7589135eee28f94 Mon Sep 17 00:00:00 2001
+From: misaka00251 <liuxin@iscas.ac.cn>
+Date: Tue, 15 Dec 2026 21:10:01 +0800
+Subject: [PATCH] perl.req: Drop hardcoded epoch and normalize Perl version
+ requirements
+
+Add a patch to scripts/perl.req to remove the legacy hardcoded "0:"/"1:"
+epoch prefix on Perl version requirements and normalize parsed versions
+via normalversion().
+---
+ scripts/perl.req | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
+
+diff --git a/scripts/perl.req b/scripts/perl.req
+index 5d22996..57a8787 100644
+--- a/scripts/perl.req
++++ b/scripts/perl.req
+@@ -297,14 +297,16 @@ sub process_file {
+       # to mean that a particular version of perl is specified
+ 
+       my $ver = $1;
+-      if ($ver =~ /5.00/) {
+-        $perlreq{"0:$ver"} = 1;
+-        next;
+-      }
+-      else {
+-        $perlreq{"1:$ver"} = 1;
+-        next;
++      if ($HAVE_VERSION) {
++        my $norm = eval { normalversion($module) };
++        if (defined $norm) {
++          $ver = $norm;
++        } else {
++          next;
++        }
+       }
++      $perlreq{$ver} = 1;
++      next;
+ 
+       };
+ 
+-- 
+2.56.1
+
