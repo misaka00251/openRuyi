@@ -54,6 +54,10 @@
 %{_bindir}/mtxrun --generate >/dev/null 2>&1 || :; \
 :
 
+# TODO: We don't have perl-Tk & perl-Tk-DirTree
+# Exclude dependencies from optional graphical utilities.
+%global __requires_exclude_from ^%{_datadir}/texmf-dist/scripts/(context/perl/(path_tre[.]pm|texfind[.]pl)|texlive/tlmgrgui[.]pl|ptex-fontmaps/kanji-fontmap-creator[.]pl)$
+
 Name:           texlive-texmf
 Version:        %{tl_snapshot}
 Release:        %autorelease
@@ -134,6 +138,7 @@ Obsoletes:      texlive-core < %{version}-%{release}
 Requires:       perl
 Requires:       texlive >= %{version}
 Recommends:     biber
+Suggests:       perl(Tk)
 
 %description -n texlive-basic
 This package contains the TeX Live basic collection.
@@ -160,6 +165,9 @@ This package contains the TeX Live binextra collection.
 Summary:        TeX Live collection: context
 Requires:       texlive >= %{version}
 Requires:       texlive-basic = %{version}-%{release}
+# Otherwise we can't install the context collection
+Suggests:       perl(Tk)
+Suggests:       perl(Tk::DirTree)
 
 %description -n texlive-context
 This package contains the TeX Live context collection.
@@ -307,6 +315,7 @@ This package contains the TeX Live langitalian collection.
 Summary:        TeX Live collection: langjapanese
 Requires:       texlive >= %{version}
 Requires:       texlive-basic = %{version}-%{release}
+Suggests:       perl(Tk)
 
 %description -n texlive-langjapanese
 This package contains the TeX Live langjapanese collection.
