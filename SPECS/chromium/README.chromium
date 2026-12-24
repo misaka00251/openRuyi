@@ -1,0 +1,52 @@
+# Updating Chromium
+
+## TL;DR
+
+1. Open ChromiumDash Releases.
+2. Find the latest version in the Stable channel.
+3. Use the corresponding Chromium source revision to build the package.
+
+## Upstream Release Channels
+
+Chromium has four desktop release channels:
+
+ - Stable: The production channel. It receives extensive testing and is suitable for general use.
+ - Beta: A preview of the upcoming milestone. It receives testing before promotion to Stable, but may still contain bugs and regressions.
+ - Dev: An early development channel. It provides newer changes but is less stable than Beta.
+ - Canary: The latest development builds. It receives frequent updates and the least amount of pre-release testing.
+
+## Upstream Release Cycle
+
+The upstream Chrome release cycle follows this schedule:
+
+* A new milestone (major version) is promoted to Stable every two weeks.
+* Stable receives weekly updates, typically containing security fixes and urgent bug fixes.
+
+## Extended Stable
+
+Google also maintains an Extended Stable branch for every fourth milestone.
+
+This branch receives six additional weeks of maintenance through security fix backports. Google releases a new Extended Stable milestone every eight weeks.
+
+However, not all security fixes can be backported. Complex or risky changes, as well as security improvements that require larger code changes, may only be available in the regular Stable branch.
+
+Extended Stable is officially available to enterprise Chrome users on Windows and macOS. Security fixes relevant to other platforms may also be backported to this branch for Chromium embedders.
+
+For security-critical deployments, the upstream project recommends using the regular Stable channel.
+
+## openRuyi Creek Maintenance Policy
+
+openRuyi Creek follows the upstream Linux Stable channel.
+
+When updating the Chromium package, we select the latest available Linux Stable release and build from the corresponding Chromium source revision.
+
+We do not use Beta, Dev, or Canary builds.
+
+We do not target Extended Stable. Our package updates follow the openRuyi Creek release and security maintenance policy.
+
+## References
+
+* [ChromiumDash Releases](https://chromiumdash.appspot.com/releases?platform=Linux)
+* [Chromium Release Cycle](https://chromium.googlesource.com/chromium/src/+/main/docs/process/release_cycle.md)
+* [Chromium Branch Sheriffing](https://chromium.googlesource.com/chromium/src/+/refs/heads/lkgr-ios-internal/docs/branch_sheriff.md)
+* [Chrome Releases](https://chromereleases.googleblog.com/) - See every "Stable Channel Update for Desktop" post
