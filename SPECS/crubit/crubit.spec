@@ -23,6 +23,8 @@ BuildSystem:    rust
 
 # Limit workspace members to the three CLI binaries and use object 0.37.
 Patch2000:      2000-cargo-workspace-offline-packaging.patch
+# Enable allocator_api and drop_guard in support/ctor.rs for Rust < 1.100
+Patch2001:      2001-Enable-unstable-features.patch
 
 BuildOption(prep):  -n crubit-%{commit}
 BuildOption(build):  -p rs_bindings_from_cc
