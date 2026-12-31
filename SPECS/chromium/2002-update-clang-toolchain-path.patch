@@ -1,0 +1,52 @@
+From 1d1ba2aeb870eb9e98e25e2c09295e3be2cf79e9 Mon Sep 17 00:00:00 2001
+From: misaka00251 <liuxin@iscas.ac.cn>
+Date: Wed, 30 Dec 2026 20:37:45 +0800
+Subject: [PATCH] Update clang toolchain paths for openRuyi
+
+Use openRuyi-specific sysroots for x64 and riscv64 clang libraries on
+Linux, and locate libclang from clang_base_path for bindgen.
+
+Signed-off-by: misaka00251 <liuxin@iscas.ac.cn>
+---
+ build/config/clang/BUILD.gn           | 4 ++--
+ build/rust/rust_bindgen_generator.gni | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/build/config/clang/BUILD.gn b/build/config/clang/BUILD.gn
+index f81d22c25c..309580ec95 100644
+--- a/build/config/clang/BUILD.gn
++++ b/build/config/clang/BUILD.gn
+@@ -208,7 +208,7 @@ template("clang_lib") {
+         _dir = "darwin"
+       } else if (is_linux || is_chromeos) {
+         if (current_cpu == "x64") {
+-          _dir = "x86_64-unknown-linux-gnu"
++          _dir = "x86_64-openruyi-linux"
+         } else if (current_cpu == "x86") {
+           _dir = "i386-unknown-linux-gnu"
+         } else if (current_cpu == "arm") {
+@@ -218,7 +218,7 @@ template("clang_lib") {
+         } else if (current_cpu == "loong64") {
+           _dir = "loongarch64-unknown-linux-gnu"
+         } else if (current_cpu == "riscv64") {
+-          _dir = "riscv64-unknown-linux-gnu"
++          _dir = "riscv64-openruyi-linux"
+         } else if (current_cpu == "ppc64") {
+           _dir = "ppc64le-unknown-linux-gnu"
+         } else if (current_cpu == "s390x") {
+diff --git a/build/rust/rust_bindgen_generator.gni b/build/rust/rust_bindgen_generator.gni
+index a05b279c00..3905fa5795 100644
+--- a/build/rust/rust_bindgen_generator.gni
++++ b/build/rust/rust_bindgen_generator.gni
+@@ -22,7 +22,7 @@ if (!use_chromium_rust_toolchain &&
+ 
+ # On Windows, the libclang.dll is beside the bindgen.exe, otherwise it is in
+ # ../lib.
+-_libclang_path = rust_bindgen_root
++_libclang_path = clang_base_path
+ if (!use_chromium_rust_toolchain &&
+     (host_cpu == "ppc64" || host_cpu == "s390x")) {
+   _libclang_path = rust_sysroot_absolute + "/lib64"
+-- 
+2.98.0
+

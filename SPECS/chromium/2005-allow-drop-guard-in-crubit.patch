@@ -1,0 +1,25 @@
+From 11d1e0ccd129bf1d65e1ece5171b7e2c530e6b12 Mon Sep 17 00:00:00 2001
+From: misaka00251 <liuxin@iscas.ac.cn>
+Date: Thu, 31 Dec 2026 16:13:02 +0800
+Subject: [PATCH] Allow drop guard in crubit
+
+Signed-off-by: misaka00251 <liuxin@iscas.ac.cn>
+---
+ build/rust/crubit/BUILD.gn | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/build/rust/crubit/BUILD.gn b/build/rust/crubit/BUILD.gn
+index 7918f1559c..419403c5b9 100644
+--- a/build/rust/crubit/BUILD.gn
++++ b/build/rust/crubit/BUILD.gn
+@@ -110,6 +110,7 @@ config("allow_unstable_features_required_by_crubit") {
+     "cfg_sanitize",
+     "cfi_encoding",
+     "custom_inner_attributes",
++    "drop_guard",
+     "extern_types",
+     "impl_trait_in_assoc_type",
+     "negative_impls",
+-- 
+2.98.0
+
